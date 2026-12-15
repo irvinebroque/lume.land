@@ -179,32 +179,23 @@ You can deploy your Lume site as [static assets on Cloudflare Workers](https://d
 
 ### Deploy with the `cf` CLI
 
-Install the `cf` CLI (or run it with `npx cf`):
+Install the `cf` CLI (or run it with `npx cf@latest`):
 
 ```sh
-npm install --global cf
+npm install --global cf@latest
 ```
 
-Build your site so Lume generates `_site`, then run `cf init .` to automatically detect `_site` and generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) along with `dev` and `deploy` scripts in `package.json`:
+Sign in once, build your site and deploy the generated `_site` directory:
 
 ```sh
-npm run build
-cf init .
-```
-
-Sign in once with `cf auth login`, preview locally with `cf dev`, and deploy:
-
-```sh
-cf dev
-cf deploy
-```
-
-Rebuild with `npm run build` before running `cf deploy` whenever you update your site (or update the `deploy` script in `package.json` to `lume build && cf deploy`). You can also deploy the built `_site` directory directly without running `cf init .` first:
-
-```sh
+cf auth login
 npm run build
 cf deploy ./_site
 ```
+
+Rebuild before each deployment, or set the `deploy` script in `package.json` to `lume build && cf deploy ./_site`.
+
+For optional configuration, run `cf init .` after building. It detects `_site` and generates [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/). Continue to pass `./_site` when deploying.
 
 If your site includes a custom `_site/404.html` page, you can configure `assets.notFoundHandling` in the generated `cloudflare.config.ts`:
 
@@ -234,7 +225,7 @@ To build and deploy automatically on every push with [Workers Builds](https://de
 2. In the Cloudflare dashboard, go to **Workers & Pages** > **Create application** and connect your Git repository.
 3. Configure the build settings:
    - **Build command**: `npm run build`
-   - **Deploy command**: `npx cf deploy` (or `npx cf deploy ./_site` if deploying `_site` without `cloudflare.config.ts`)
+   - **Deploy command**: `npx cf@latest deploy ./_site`
 
 ## Cloudflare Pages
 
